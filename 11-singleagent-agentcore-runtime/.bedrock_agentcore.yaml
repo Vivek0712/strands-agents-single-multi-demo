@@ -1,0 +1,58 @@
+default_agent: news_digest_agent_2
+agents:
+  news_digest_agent_1:
+    name: news_digest_agent_1
+    entrypoint: news_digest_agent_1.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::730335544708:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-558a623459
+      execution_role_auto_create: false
+      account: '730335544708'
+      region: us-east-1
+      ecr_repository: 730335544708.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-news_digest_agent_1
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: null
+      agent_arn: null
+      agent_session_id: null
+    codebuild:
+      project_name: null
+      execution_role: null
+      source_bucket: null
+    authorizer_configuration: null
+    oauth_configuration: null
+  news_digest_agent_2:
+    name: news_digest_agent_2
+    entrypoint: news_digest_agent_2.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::730335544708:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-e9dd0cfa3c
+      execution_role_auto_create: false
+      account: '730335544708'
+      region: us-east-1
+      ecr_repository: 730335544708.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-news_digest_agent_2
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: null
+      agent_arn: null
+      agent_session_id: null
+    codebuild:
+      project_name: null
+      execution_role: null
+      source_bucket: null
+    authorizer_configuration: null
+    oauth_configuration: null
